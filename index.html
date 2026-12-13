@@ -83,7 +83,12 @@
           </a>
           <a class="btn btn-ghost" href="https://github.com/KasunRoczDev/open-cfmoto">View source</a>
         </div>
-        <p class="fine">Android 10+ · free &amp; open source (AGPL‑3.0) · not on the Play Store, you install the APK<span class="dl-count" data-public-downloads hidden></span></p>
+        <p class="fine">Android 10+ · free &amp; open source (AGPL‑3.0) · not on the Play Store, you install the APK</p>
+        <div class="download-proof" data-public-downloads hidden aria-live="polite">
+          <span class="download-proof-mark" aria-hidden="true">↓</span>
+          <span>Community downloads</span>
+          <strong class="download-proof-number"></strong>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="dash">
@@ -347,7 +352,7 @@
         return { tag: r.tag_name, apk: by['OpenCfMoto.apk'] || 0, armv7: by['OpenCfMoto.armv7.apk'] || 0, sum: sum, at: r.published_at };
       });
       document.querySelectorAll('[data-public-downloads]').forEach(function (el) {
-        el.textContent = nf.format(total) + ' downloads';
+        el.querySelector('.download-proof-number').textContent = nf.format(total);
         el.hidden = false;
       });
       return { total: total, rows: rows };
