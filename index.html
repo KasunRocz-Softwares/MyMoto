@@ -290,7 +290,6 @@
 (function () {
   var GC = 'https://mymoto.goatcounter.com';
   var RELEASES = 'https://api.github.com/repos/KasunRoczDev/open-cfmoto/releases?per_page=100';
-  var PUBLIC_AT = 1000;   // the download count shows on the page itself from here on
 
   var showStats = new URLSearchParams(location.search).has('stats');
   // Count real visitors only: not the stats view, not local previews.
@@ -347,12 +346,10 @@
         var sum = r.assets.reduce(function (n, a) { return n + a.download_count; }, 0);
         return { tag: r.tag_name, apk: by['OpenCfMoto.apk'] || 0, armv7: by['OpenCfMoto.armv7.apk'] || 0, sum: sum, at: r.published_at };
       });
-      if (total >= PUBLIC_AT) {
-        document.querySelectorAll('[data-public-downloads]').forEach(function (el) {
-          el.textContent = nf.format(total) + ' downloads';
-          el.hidden = false;
-        });
-      }
+      document.querySelectorAll('[data-public-downloads]').forEach(function (el) {
+        el.textContent = nf.format(total) + ' downloads';
+        el.hidden = false;
+      });
       return { total: total, rows: rows };
     });
   }
@@ -375,9 +372,8 @@
     (rel || loadReleases()).then(function (r) {
       if (!r) { set('downloads', 'n/a'); set('goal', 'GitHub unavailable'); return; }
       set('downloads', num(r.total));
-      var pct = Math.min(100, r.total / PUBLIC_AT * 100);
-      set('goal', r.total >= PUBLIC_AT ? 'Showing on the page (' + num(r.total) + ')' : num(r.total) + ' of ' + num(PUBLIC_AT) + ' — shows on the page at ' + num(PUBLIC_AT));
-      panel.querySelector('[data-stat="goal-bar"]').style.width = pct + '%';
+      set('goal', num(r.total) + ' total downloads');
+      panel.querySelector('[data-stat="goal-bar"]').style.width = '100%';
       var tbody = panel.querySelector('[data-stat="releases"]');
       tbody.innerHTML = '';
       r.rows.forEach(function (row) {
